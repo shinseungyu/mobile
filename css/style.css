@@ -1,0 +1,538 @@
+@charset "utf-8";
+
+/* v1.1 | 2024-07-26 */
+/* #################################################################################
+	기타
+################################################################################# */
+/* 스크롤잠금  */
+.scrlock {
+	overflow: hidden;
+}
+
+:focus {
+	outline-offset: 0;
+	/* 기본값이 아닌 경우 조정 */
+	outline: 2px solid #0078D4;
+}
+
+/* 히든텍스트(접근성) */
+.htxt {
+	overflow: hidden;
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	font-size: 1px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	white-space: nowrap;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+}
+
+/* 라벨(접근성) */
+label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	border: 0;
+}
+
+/* 디바이스 */
+.device-frame {
+	overflow: hidden;
+	position: relative;
+	width: auto;
+	height: auto;
+	box-sizing: content-box;
+	background: #ffffff;
+}
+
+.device-frame .indicator {
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.device-frame .indicator {
+	width: 100%;
+	height: 70px;
+	padding: 0 30px 0 40px;
+	box-sizing: border-box;
+}
+
+/* .device-frame .indicator { position: absolute; top: 0; left: 0; } */
+.device-frame .indicator .ly-left {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.device-frame .indicator .ly-right {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+}
+
+/* .device-frame .url-box {} */
+.device-frame .frameview-wrap {
+	height: 100%;
+}
+
+.device-frame .frameview-wrap iframe {
+	height: 100%;
+}
+
+.frame-view.active .device-frame {
+	display: inline-flex;
+	flex-direction: column;
+	margin: 20px;
+}
+
+.frame-view.active .device-frame {
+	border: 6px solid #C7CDD7;
+	border-radius: 46px;
+}
+
+.notch.ty-top {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.top-area {
+	height: 47px;
+	flex: none;
+	background: #ffffff;
+}
+
+.bot-area {
+	flex: none;
+	height: 34px;
+	background: #ffffff;
+}
+
+.notch.ty-bot {
+	width: 134px;
+	height: 5px;
+	border-radius: 100px;
+	background: rgba(255, 255, 255, .8);
+	mix-blend-mode: difference;
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+}
+
+.notch.ty-bot {
+	position: absolute;
+	bottom: 8px;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.logo_wrap {
+	z-index: 1;
+	position: fixed;
+	bottom: 65px;
+	right: 40px;
+	cursor: pointer;
+}
+
+.logo_wrap>img {
+	width: 80px
+}
+
+.logo_project {
+	z-index: 1;
+	cursor: pointer;
+}
+
+.logo_project .logo {
+	position: fixed;
+	top: 40px;
+	left: 40px;
+	padding: 0 0 0 3px;
+}
+
+.logo_project .big_title {
+	position: fixed;
+	top: 90px;
+	left: 40px;
+	color: #000000;
+	font-size: 28px;
+	line-height: 40px;
+}
+
+.logo_project .big_title span {
+	font-size: 20px;
+	line-height: 40px;
+}
+
+.logo_project .big_title b {
+	margin-left: -2px;
+	font-weight: bold;
+}
+
+.logo_project .mid_title {
+	color: #000000;
+	font-size: 28px;
+}
+
+.proto_wrap {
+	position: fixed;
+	bottom: 30px;
+	right: 40px;
+	text-align: right;
+	display: none
+}
+
+.device {
+	z-index: 100;
+	position: fixed;
+	top: 45%;
+	left: 50%;
+	transform: translate(-50%, -45%);
+	width: 380px;
+	height: 850px;
+	background: #000;
+	border-radius: 40px;
+}
+
+.frame {
+	z-index: 1000;
+	position: fixed;
+	top: 45%;
+	left: 50%;
+	transform: translate(-50%, -45%);
+	width: 360px;
+	height: 830px;
+	background: #fff;
+	border-radius: 30px;
+	box-sizing: border-box;
+	overflow: hidden;
+	padding: 0 16px;
+}
+
+.frame iframe {
+	position: absolute;
+	top: 30px;
+	width: 100%;
+	height: 800px;
+	border: none;
+	background: none;
+	border-radius: 0 0 30px 30px;
+}
+
+
+
+h1 {
+	font-size: 16px;
+}
+
+.header {
+	display: flex;
+	justify-content: space-between;
+	align-self: center;
+	width: 100%;
+
+	font-size: 24px;
+}
+
+a {
+	display: inline-block;
+}
+
+
+
+
+.swiper-wrapper {
+	margin-left: 8px;
+}
+
+.manual-swipe .swiper-slide {
+
+	text-align: center;
+}
+
+.manual-swipe .swiper-slide .swiper-titl {
+	text-align: left;
+}
+
+.manual-swipe .swiper-slide .swiper-titl>h2 {
+	line-height: 34px;
+	letter-spacing: -1px;
+}
+
+.manual-swipe .swiper-slide .swiper-titl>p {
+	color: #505050;
+	font-size: 17px;
+	letter-spacing: -1px;
+	color: #0078D4;
+}
+
+.manual-swipe .swiper-slide .swiper-img {
+	width: 375px;
+	max-width: 100%;
+	margin: 0 auto;
+}
+
+.manual-swipe .swiper-slide img {
+	width: 100%;
+}
+
+
+.swiper-nav {
+	width: 50%;
+	height: 60px;
+	position: absolute;
+	left: 70%;
+	bottom: 100px;
+	transform: translateX(-60%);
+	z-index: 99;
+}
+
+
+.swiper-nav .swiper-pagination {
+	display: flex;
+	gap: 5px;
+}
+
+.swiper-nav .swiper-pagination .swiper-pagination-bullet {
+	z-index: 999;
+	width: 6px;
+	height: 6px;
+	box-sizing: border-box;
+	border: 1px solid #505050;
+	background-color: white;
+	opacity: 1;
+}
+
+.swiper-nav .swiper-pagination .swiper-pagination-bullet-active {
+	z-index: 999;
+	background-color: #505050;
+}
+
+
+/* #################################################################################
+	커스텀
+################################################################################# */
+.swiper.swiper-container {
+	padding: 4px 0;
+}
+
+.mobile .top-content .headtxt {
+	font-weight: 700;
+	font-size: 36px;
+
+}
+
+.mobile .top-content .top-wrap {
+	font-weight: 700;
+	font-size: 48px;
+}
+
+.mobile .top-content .top-img {
+	display: inline-flex;
+	width: 97px;
+	height: 35px;
+	border-radius: 15px;
+	padding: 3px;
+	background-color: #222;
+}
+
+.mobile .top-content .top-img img {
+	display: inline-block;
+	width: 100%;
+	height: 100%;
+	border-radius: 10px;
+}
+
+.mobile .top-content .bottom-wrap {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.mobile .top-content .bottom-wrap .bottom-img {
+	height: 40px;
+	width: 95px;
+	border-radius: 15px;
+	background-color: #222;
+	padding: 5px;
+}
+
+.mobile .top-content .bottom-wrap .bottom-img img {
+	width: 100%;
+	height: 100%;
+	border-radius: 10px;
+}
+
+.mobile .second-btn span {
+	background-color: #0078D4;
+	color: #fff;
+}
+
+.mobile .top-content .bottom-wrap .line {
+	width: 215px;
+	height: 3px;
+	background-color: black;
+}
+
+.mobile .top-content .middle-wrap {
+	width: 100%;
+	height: 48px;
+	padding: 3px;
+	/* 보더처럼 공간 확보 */
+	background-color: #222;
+	/* 보더색 */
+	border-radius: 15px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	/* padding 포함 크기 유지 */
+	margin: 8px 0;
+}
+
+.mobile .top-content .middle-wrap input {
+	width: 100%;
+	height: 100%;
+	border-radius: 10px;
+	/* 둥근 모서리 안쪽 맞춤 */
+	border: none;
+	/* 기본 테두리 제거 */
+	outline: none;
+	/* 포커스시 파란선 제거 (원한다면 유지 가능) */
+	padding: 0 12px;
+	/* 안쪽 텍스트 여백 */
+	box-sizing: border-box;
+}
+
+.mobile .top-content .sbottom-wrap {
+	display: flex;
+	gap: 8px;
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.mobile .top-content .sbottom-wrap button {
+	width: 50%;
+	height: 48px;
+	border-radius: 15px;
+}
+
+.mobile .top-content .sbottom-wrap .sb-button-wrap {
+	display: flex;
+	width: 50%;
+	height: 48px;
+	border-radius: 15px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 4px;
+	border: 3px solid black;
+}
+
+.mobile .top-content .sbottom-wrap .sb-button-wrap .icon-acnt-edit1 {
+	display: inline-block;
+	width: 25px;
+	height: 25px;
+}
+
+/* swiper */
+.swiper-container .swipe-top h1 {
+	font-weight: 700;
+	font-size: 30px;
+}
+
+.swiper-container .swiper-img {
+	width: 140px;
+	height: 190px;
+	padding: 4px;
+	background-color: #222;
+	border-radius: 15px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.swiper-container .swiper-img img {
+	width: 100%;
+	height: 100%;
+	border-radius: 10px;
+	/* padding 주면서 둥근 모서리 맞춰줌 */
+}
+
+.sbottom-wrap {
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	/* 버튼 사이 간격 */
+}
+
+.sbottom-wrap button {
+	flex: 1;
+	height: 48px;
+	padding: 1px;
+	/* 보더 공간 */
+	background-color: #222;
+	/* 바깥 보더색 */
+	border-radius: 15px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+}
+
+.sbottom-wrap button span {
+	width: 100%;
+	height: 100%;
+	border-radius: 10px;
+	/* 안쪽 둥근 모서리 */
+	background-color: #fff;
+	/* 실제 버튼 배경 */
+	color: #222;
+	/* 텍스트 색 */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.middle-wrap {
+	position: relative;
+	/* 자식 span 절대 위치 기준 */
+	display: inline-block;
+	/* input과 같이 크기 맞추기 용이 */
+}
+
+.middle-wrap input {
+	padding-right: 30px;
+	/* span 아이콘 공간 확보 */
+	height: 36px;
+	/* 원하는 높이 */
+	font-size: 14px;
+}
+
+.middle-wrap .icon-acnt-edit {
+	width: 30px;
+	height: 30px;
+	position: absolute;
+	right: 8px;
+	/* input 오른쪽 끝에서 8px 안쪽 */
+	top: 50%;
+	/* 세로 중앙 */
+	transform: translateY(-50%);
+	cursor: pointer;
+	font-size: 16px;
+	/* 아이콘 크기 */
+	color: #888;
+	/* 아이콘 색상 */
+}
