@@ -23,40 +23,25 @@
 
 <body>
 
-    <!-- 왼쪽 바디 -->
-    <!-- <div class="logo_project">
-        <div class="logo">
-            <img src="z_eilab/prototype/logo_black.png" alt="" title="" style="width: 150px;">
-        </div>
-        <div class="big_title"> -->
-    <!-- BNK
-			<br> -->
-    <!-- <span style="font-weight: 100;">블록체인 기반</span>
-            <br>
-            <b>
-                통합 시민플랫폼 구축
-            </b>
-        </div> -->
-    <!-- <div class="mid_title">GUI Proposal</div> -->
-    <!-- </div> -->
+
 
     <!-- 오른쪽 바디 -->
     <div class="device device-frame">
         <div class="frame">
             <div class="indicator">
                 <div class="ly-left">
-                    <img src="./img/indicator/ios_indicator_time.svg" alt="">
+                    <img src="./img/indicator/ios_indicator_time.svg" alt="인디케이터">
                 </div>
                 <div class="ly-right">
-                    <img src="./img/indicator/ios_indicator_connection.svg" alt="">
-                    <img src="./img/indicator/ios_indicator_wifi.svg " alt="">
-                    <img src="./img/indicator/ios_indicator_battery.svg" alt="">
+                    <img src="./img/indicator/ios_indicator_connection.svg" alt="커넥터">
+                    <img src="./img/indicator/ios_indicator_wifi.svg " alt="와이파이">
+                    <img src="./img/indicator/ios_indicator_battery.svg" alt="배터리">
                 </div>
             </div>
             <div class="mobile">
                 <!-- 1.data-wai-focus="start" 가진것에 포커스 넣어줌 처음 포커스 필요하면 사용 -->
                 <div class="header">
-                    <h5 class="modal-title" data-wai-focus="start" tabindex="0">Hi there,Daria</h5>
+                    <h5 class="modal-title" data-wai-focus="start">Hi there,Daria</h5>
                 </div>
                 <div class="content">
                     <div class="container">
@@ -69,28 +54,30 @@
                                 </h1>
                             </div>
                             <div class="bottom-wrap">
-                                <div class="bottom-img"><img src="./img/indicator/topg2.jpg" alt="배경이미지 도시이미지"></div>
+                                <div class="bottom-img">
+                                    <img src="./img/indicator/topg2.jpg" alt="배경이미지 도시이미지">
+                                </div>
                                 <div class="line"></div>
                             </div>
 
                             <div class="middle-wrap">
-                                <!-- input속성 label로 접근성 대응 -->
+                                <!-- input속성 입력서식이 같은경우 label로 접근성 대응 -->
                                 <span class="icon-acnt-edit" aria-label="찾는 돋보기"><img
                                         src="./img/indicator/btn_search.svg" alt=""></span>
-                                <label for="phone">서치인풋</label>
-                                <input type="text" id="phone" placeholder="Search">
-                                <!-- aria-label 사용 -->
+                                <label for="search">서치</label>
+                                <input type="text" id="search" placeholder="Search">
                             </div>
 
                             <div class="sbottom-wrap">
                                 <!-- 1.버튼이 아닌 요소에 버튼 기능 적용 -->
-                                <div class="sb-button-wrap">
+                                <div class="sb-button-wrap" role="button" tabindex="0">
                                     <!-- 키보드 접근성을 위해  탭인덱스 사용 -->
-                                    <span class="sbottom-fir-spa" role="button" tabindex="0">Date</span>
+                                    <span class="sbottom-fir-spa">Date</span>
                                     <!-- 히든 텍스트 사용 -->
-                                    <span class="icon-acnt-edit1" aria-label="달력">
+                                    <span class="icon-acnt-edit1">
                                         <img src="./img/indicator/btn_datepicker.svg" alt="">
                                     </span>
+                                    <span class="htxt">달력이미지</span>
                                 </div>
                                 <button type="button" class="second-btn"><span>Check</span></button>
                             </div>
@@ -138,10 +125,6 @@
                                         <p>France</p>
                                     </div>
                                 </div>
-                                <div class="swiper-slide">
-
-                                </div>
-
                             </div>
                         </div>
 
