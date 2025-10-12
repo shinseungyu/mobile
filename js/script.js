@@ -53,6 +53,7 @@ function easyManualSwiper() {
                 updatePaginationInfo(this);
                 updatePaginationLabels(this);
             },
+            // 슬라이드 이동 애니메이션이 끝난 직후
             slideChangeTransitionEnd: function () {
                 updateAriaHidden();
                 updatePaginationInfo(this);
@@ -60,6 +61,7 @@ function easyManualSwiper() {
                 const $activeSlide = $('.manual-swipe .swiper-slide').eq(this.activeIndex);
                 $activeSlide.find('.swiper-titl').attr('tabindex', '-1').focus();
             },
+            // 페이지네이션(불릿)이 갱신될 때
             paginationUpdate: function () {
                 updatePaginationInfo(this);
                 updatePaginationLabels(this);
