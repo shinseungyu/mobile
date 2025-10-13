@@ -39,6 +39,17 @@
                 </div>
             </div>
             <div class="mobile">
+                <!-- 블러 팝업 -->
+                <div class="blur-popup active" aria-hidden="true">
+                    <div class="blur-overlay"></div>
+                    <div class="blur-popup-box" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+                        <h2 id="popupTitle" data-wai-focus="start" aria-live="polite">알림</h2>
+                        <p>이 프로젝트는 크롬 모바일 브라우저 앱 기준으로 구현 및 검증하였으며,
+                            TalkBack을 활용해 주요 인터랙션의 포커스 이동과 대체 텍스트를 점검하였습니다.</p>
+                        <button type="button" class="popup-close" aria-label="팝업 닫기">닫기</button>
+                    </div>
+                </div>
+
                 <!-- 1.data-wai-focus="start" 가진것에 포커스 넣어줌 처음 포커스 필요하면 사용 -->
                 <div class="header">
                     <h5 class="modal-title" data-wai-focus="start">Hi there,Daria</h5>
@@ -125,6 +136,9 @@
                                         <p>France</p>
                                     </div>
                                 </div>
+                                <div class="swiper-slide">
+
+                                </div>
                             </div>
                         </div>
 
@@ -150,6 +164,31 @@
         $(function () {
             easyManualSwiper();
         });
+        $(document).ready(function () {
+            // 1. 페이지 로딩 후 팝업 자동 표시
+            const $popup = $('.blur-popup');
+            const $mainFocus = $('.header [data-wai-focus="start"]');
+
+            $popup.addClass('active');
+
+            // 팝업 열리면 타이틀로 포커스 이동
+            setTimeout(function () {
+                $popup.find('[data-wai-focus="start"]').attr('tabindex', -1).focus();
+            }, 100); // 약간 여유를 줌
+
+            // 2. 닫기 버튼 클릭 시
+            $popup.find('.popup-close').on('click', function () {
+                $popup.removeClass('active');
+
+                // 팝업이 DOM에서 숨겨진 후, 메인 헤더로 포커스 복귀
+                setTimeout(function () {
+                    $mainFocus.attr('tabindex', -1).focus();
+                }, 100); // 팝업 제거 후 딜레이
+            });
+        });
+
+
+
     </script>
 
 </body>

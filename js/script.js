@@ -1,6 +1,6 @@
 $(document).ready(function () {
 
-    $('[data-wai-focus="start"]').attr('tabindex', -1).focus();
+
     // 데이터 포커스 처리시킴 
 
 
@@ -20,12 +20,15 @@ var ManualSwiper;
 
 function easyManualSwiper() {
     ManualSwiper = new Swiper('.manual-swipe', {
-        slidesPerView: 2.5, // 슬라이드 폭 기준으로 자동 계산
-        spaceBetween: 5,       // 슬라이드 사이 간격
+        slidesPerView: 2, // 슬라이드 폭 기준으로 자동 계산
+        spaceBetween: 16,       // 슬라이드 사이 간격
         speed: 500,
+        slidesPerGroup: 1,
         // 동적인 경우나 인터렉션이 따로 있는경우 필요함 아니면 필요없음
         observer: true,
-        observeParents: true,
+        observeParents: true,     // 슬라이드 간격
+        loop: false,
+        dynamicBullets: true,
         // 접근성 관련 켜주기
         a11y: {
             enabled: true,
@@ -90,6 +93,7 @@ function updatePaginationLabels(swiper) {
         el.setAttribute('aria-label', label);
     });
 }
+
 
 
 
